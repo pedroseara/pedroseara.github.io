@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pedro Seara</title>
+<meta name="description" content="Pedro Seara, electrical and software engineer. Electronics, software and AI projects.">
+<meta property="og:title" content="Pedro Seara, electrical and software engineer">
+<meta property="og:description" content="Electronics, software and AI projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pedroseara.github.io/">
+<meta property="og:image" content="https://pedroseara.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pedroseara.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf9;--ink:#17191c;--soft:#5b6067;--line:#d9dad6;--link:#17603f;--panel:#eeefeb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141618;--ink:#ecedea;--soft:#a3a8ad;--line:#33373b;--link:#7fc9a3;--panel:#1e2124;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141618;--ink:#ecedea;--soft:#a3a8ad;--line:#33373b;--link:#7fc9a3;--panel:#1e2124;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+html[lang=pt] [lang=en],html[lang=en] [lang=pt]{display:none}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+header .w{display:flex;align-items:center;gap:28px;height:60px;font-size:16px}
+header b{white-space:nowrap;font-weight:600;margin-right:auto}
+header a{color:var(--ink);text-decoration:none}
+header a:hover{color:var(--link)}
+button{font:inherit;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer}
+button:hover{color:var(--link)}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.025em;margin-bottom:28px;text-wrap:balance}
+h2{font-weight:500;font-size:32px;line-height:1.2;letter-spacing:-.015em}
+h3{font-weight:600;font-size:25px;line-height:1.25;letter-spacing:-.01em}
+p+p{margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:72px;align-items:center;padding-top:72px;padding-bottom:80px}
+.hero p{font-size:20px;max-width:34em}
+.hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+section{border-top:1px solid var(--line);padding:72px 0}
+.p{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;margin-top:72px}
+h2+.p{margin-top:44px}
+.meta{color:var(--soft);font-size:16px;margin:4px 0 18px}
+.p .tech,.row .tech{color:var(--soft);font-size:16px;margin-top:18px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.tour .slides{position:relative;aspect-ratio:8/5;border-radius:8px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.tour .slides img{position:absolute;inset:0;border:0;border-radius:0;opacity:0;transition:opacity .5s ease}
+.tour .slides img.on{opacity:1}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.tabs button{font-size:16px;border-bottom:2px solid transparent;padding:6px 0}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--link)}
+.cap{display:none}.cap.on{display:inline}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--soft);font-size:16px}
+th:last-child,td:last-child{text-align:right}
+tbody tr:first-child td{font-weight:600}
+.more{margin-top:72px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--panel);padding:28px;border-radius:8px}
+.phones img{border-radius:12px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
+.row{padding:22px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:4px}
+.row h3{font-size:19px}
+.row .meta{margin:0 0 8px}
+.row p:not(.meta){max-width:38em}
+.row p.tech{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:72px 0 32px}
+footer h2{margin-bottom:16px}
+footer .links{margin-top:12px}
+.end{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:72px;color:var(--soft);font-size:16px}
+.end>div:first-child{padding-top:9px}
+.end details{display:inline}
+.end details[open]{display:block}
+.end summary{display:inline;cursor:pointer;list-style:none}
+.end summary::-webkit-details-marker{display:none}
+.end summary:hover{color:var(--link)}
+.end summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.end details p{max-width:34em;margin-top:8px}
+.soc{display:flex;gap:10px;flex:none}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--soft);display:grid;place-items:center}
+.soc a:hover{color:var(--link)}
+.soc svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr 240px;gap:36px;padding-top:48px;padding-bottom:56px}
+.p,.split{grid-template-columns:1fr;gap:26px}
+section{padding:56px 0}}
+@media(max-width:620px){
+body{font-size:17px}.w{padding:0 20px}
+header .w{gap:10px;font-size:14px}header .w a[href="#contacto"]{display:none}
+.hero{grid-template-columns:1fr;gap:32px;padding-top:36px;padding-bottom:48px}.hero p{font-size:18px}
+.hero img{aspect-ratio:1;object-position:50% 25%}
+.phones{padding:14px;gap:8px}.phones img{border-radius:7px}}
+header a[href]{position:relative}
+header a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--link);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+header a:hover::after,header a.on::after{transform:none}
+.soc a{transition:transform .2s ease,color .2s ease}
+.p figure>img{transition:box-shadow .3s ease,transform .3s ease}
+@media(prefers-reduced-motion:no-preference){
+.hero h1,.hero p,.hero img{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}
+.hero p{animation-delay:.1s}.hero img{animation-delay:.2s}
+.wait{opacity:0;transform:translateY(24px)}
+.show{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.soc a:hover{transform:translateY(-3px)}
+@media(hover:hover){.p figure>img:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgb(0 0 0/.12)}}
+}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.up{position:fixed;right:24px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--link);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.18);z-index:3;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.up.on{opacity:1;visibility:visible;transform:none}
+.up.on:hover{transform:translateY(-3px)}
+.up svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.up{transition:none;transform:none}}
+@media(max-width:1260px){footer{padding-bottom:88px}}
+@media print{.up{display:none}.wait{opacity:1;transform:none}}
+@media(max-width:420px){header .w a[href="#trabalho"]{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><b><a href="#" class="top">Pedro Seara</a></b>
+<a href="#projetos">Software</a>
+<a href="#ia"><span lang="pt">IA</span><span lang="en">AI</span></a>
+<a href="#eletronica"><span lang="pt">Eletrónica</span><span lang="en">Electronics</span></a>
+<a href="#trabalho"><span lang="pt">Trabalho</span><span lang="en">Work</span></a>
+<a href="#contacto"><span lang="pt">Contacto</span><span lang="en">Contact</span></a>
+<button id="l" type="button" aria-label="Ler em português">PT</button></div></header>
+<main>
+<div class="w hero"><div>
+<h1><span lang="pt">Olá, sou o Pedro, engenheiro eletrotécnico e de software.</span><span lang="en">Hi, I'm Pedro, an electrical and software engineer.</span></h1>
+<p lang="pt">Sou de Vila Nova de Famalicão. Estou à frente do departamento de eletrónica da Barbal, que faz equipamento de pesagem, e estou a tirar o mestrado em Engenharia Informática, onde boa parte dos meus projetos é de inteligência artificial. No resto do tempo faço a Driva, uma aplicação para gerir frotas.</p>
+<p lang="en">I'm from Vila Nova de Famalicão, Portugal. I run the electronics department at Barbal, which makes weighing equipment, and I'm doing a master's in Informatics Engineering, where many of my projects are about AI. The rest of the time I work on Driva, an app for managing vehicle fleets.</p>
+</div><img src="img/pedro.jpg" width="800" height="1000" alt="Pedro Seara"></div>
+
+<section id="projetos"><div class="w">
+<h2>Software</h2>
+
+<article class="p"><div>
+<h3 style="margin-bottom:14px">Driva</h3>
+<div lang="pt"><p>Muitas empresas gerem os carros numa folha de Excel, e um dia alguém se esquece da inspeção. A Driva junta inspeções, seguros, IUC, manutenções e combustível, e avisa 30, 7, 3 e 1 dia antes de cada prazo.</p>
+<p>Também recebe a posição dos veículos por GPS, com equipamentos da Teltonika.</p></div>
+<div lang="en"><p>Many companies keep track of their cars in a spreadsheet, until someone forgets an inspection. Driva puts inspections, insurance, road tax, maintenance and fuel in one place, and warns you 30, 7, 3 and 1 day before each deadline.</p>
+<p>It also takes in vehicle positions over GPS, using Teltonika devices.</p></div>
+<p class="tech">C#, ASP.NET Core, SignalR, RabbitMQ, SQL Server</p>
+<p><a href="https://driva.pt">driva.pt</a></p>
+</div><figure class="tour" id="tour"><div class="slides"><img src="img/driva.webp" width="1600" height="1000" alt="Driva: Dashboard" class="on"><img src="img/driva-frota.webp" width="1600" height="1000" alt="Driva: Vehicles"><img src="img/driva-viatura.webp" width="1600" height="1000" alt="Driva: One vehicle"><img src="img/driva-avisos.webp" width="1600" height="1000" alt="Driva: Alerts"></div><div class="tabs"><button type="button" aria-pressed="true"><span lang="pt">Painel</span><span lang="en">Dashboard</span></button><button type="button" aria-pressed="false"><span lang="pt">Veículos</span><span lang="en">Vehicles</span></button><button type="button" aria-pressed="false"><span lang="pt">Ficha</span><span lang="en">One vehicle</span></button><button type="button" aria-pressed="false"><span lang="pt">Avisos</span><span lang="en">Alerts</span></button></div><figcaption><span class="cap on"><span lang="pt">O painel da frota: custos, prazos e o estado de cada carro.</span><span lang="en">The fleet dashboard: costs, deadlines and the state of each vehicle.</span></span><span class="cap"><span lang="pt">A lista de veículos. O sinal ao lado da matrícula diz que há algo por tratar.</span><span lang="en">The vehicle list. The sign next to a plate means something needs attention.</span></span><span class="cap"><span lang="pt">A ficha de um carro, com o que já custou e as emissões.</span><span lang="en">One vehicle, with what it has cost so far and its emissions.</span></span><span class="cap"><span lang="pt">Os avisos de seguros, inspeções e manutenções.</span><span lang="en">Alerts for insurance, inspections and maintenance.</span></span> <span lang="pt">Empresa e dados inventados.</span><span lang="en">Company and data are made up.</span></figcaption></figure></article>
+
+<article class="p"><div>
+<h3 style="margin-bottom:14px"><span lang="pt">Programa para uma loja de tintas</span><span lang="en">Software for a paint retailer</span></h3>
+<div lang="pt"><p>Para uma empresa que vende tintas no Senegal. O programa trata dos clientes, orçamentos, encomendas, stock, compras e caixa, em francês e em português.</p>
+<p>Há duas regras que não se contornam: nada se apaga e o stock só sai com uma encomenda. Ao balcão dá para pagar com Wave ou Orange Money, porque em Dakar muita gente paga com o telemóvel.</p></div>
+<div lang="en"><p>For a company that sells paint in Senegal. The software handles customers, quotes, orders, stock, purchasing and the till, in French and Portuguese.</p>
+<p>Two rules can't be bypassed: nothing is ever deleted, and stock only leaves with an order. The counter takes Wave and Orange Money, because many people in Dakar pay by phone.</p></div>
+<p class="tech">C#, ASP.NET Core, SQL Server, JavaScript, Docker</p>
+</div><figure><img src="img/sil.webp" width="1656" height="1339" alt="Counter sale screen"><figcaption><span lang="pt">Uma venda ao balcão, com dados de exemplo.</span><span lang="en">A counter sale, with sample data.</span></figcaption></figure></article>
+
+<div class="split more"><h3><span lang="pt">Também em software</span><span lang="en">Also in software</span></h3><div><div class="row"><h3><span lang="pt">Escalonamento em paralelo</span><span lang="en">Parallel scheduling</span></h3><p lang="pt">Decide a ordem das operações numa fábrica, em C com OpenMP. Em equipa de três, baixámos de 67,5 para 14,7 segundos com 16 threads.</p><p lang="en">Works out the order of operations in a factory, in C with OpenMP. As a team of three we went from 67.5 to 14.7 seconds with 16 threads.</p></div></div></div>
+</div></section>
+
+<section id="ia"><div class="w">
+<h2><span lang="pt">Inteligência artificial</span><span lang="en">Artificial intelligence</span></h2>
+
+<article class="p"><div>
+<h3>Scriptum AI</h3>
+<p class="meta"><span lang="pt">Projeto de mestrado, em equipa</span><span lang="en">Master's project, built as a team</span></p>
+<div lang="pt"><p>Guarda os documentos de uma empresa e responde a perguntas sobre eles. Cada documento é partido em bocados e guardado numa base vetorial. Quando alguém pergunta, o sistema vai buscar os bocados certos e só depois o modelo responde, a dizer de que documento tirou a resposta.</p>
+<p>O modelo é o Llama 3.1 e corre no nosso servidor, por isso os documentos não são enviados a nenhum serviço de IA externo. Todos fizemos um pouco de tudo, e eu passei mais tempo no serviço de notificações.</p></div>
+<div lang="en"><p>It stores a company's documents and answers questions about them. Each document is split into pieces and kept in a vector database. When someone asks something, the system finds the right pieces first, and only then does the model answer, saying which document it used.</p>
+<p>The model is Llama 3.1 and it runs on our own server, so documents are never sent to an outside AI service. We all did a bit of everything, and I spent most of my time on the notification service.</p></div>
+<p class="tech">Python, FastAPI, ChromaDB, Llama 3.1, RabbitMQ, Kotlin, Next.js</p>
+<p><a href="https://github.com/JoaoMeira29/ScriptumAI"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a></p>
+</div><figure><div class="phones"><img src="img/scriptum-a.webp" width="393" height="852" alt="Document list"><img src="img/scriptum-b.webp" width="393" height="852" alt="Adding a document"><img src="img/scriptum-c.webp" width="393" height="852" alt="Document summary"></div><figcaption><span lang="pt">O desenho da aplicação móvel.</span><span lang="en">Mobile app designs.</span></figcaption></figure></article>
+
+<div class="split more"><h3><span lang="pt">Também com IA</span><span lang="en">Also with AI</span></h3><div><div class="row"><h3><span lang="pt">Dissertação</span><span lang="en">Dissertation</span></h3><p lang="pt">Usar IA para ajudar a escrever os registos clínicos das consultas de ortopedia.</p><p lang="en">Using AI to help write clinical notes for orthopaedic consultations.</p></div></div></div>
+</div></section>
+
+<section id="eletronica"><div class="w">
+<h2><span lang="pt">Eletrónica</span><span lang="en">Electronics</span></h2>
+
+<article class="p"><div>
+<h3><span lang="pt">Enrolador de serpentinas</span><span lang="en">Coil winding machine</span></h3>
+<p class="meta">Gintáqua, 2023</p>
+<div lang="pt"><p>Enrolar a serpentina de uma bomba de calor à volta do depósito ocupava três pessoas durante meia hora. Fiz uma máquina em que uma pessoa trata disso em dez minutos.</p><p>Escolhe-se o modelo da bomba e carrega-se no pedal. Um sensor de infravermelhos conta as voltas e o motor para sozinho na última. Se algo correr mal, há um botão de emergência que corta tudo.</p></div>
+<div lang="en"><p>Winding the coil of a heat pump around its tank used to keep three people busy for half an hour. I built a machine that lets one person do it in ten minutes.</p><p>You pick the pump model and press the pedal. An infrared sensor counts the turns and the motor stops by itself on the last one. If anything goes wrong, an emergency button cuts everything.</p></div>
+<p class="tech">Arduino Mega, C/C++, <span lang="pt">sensor de infravermelhos, relés, LCD</span><span lang="en">infrared sensor, relays, LCD</span></p>
+</div><figure><img src="img/enrolador-visor.webp" width="853" height="640" alt="Display showing the pump model and the number of turns"><figcaption><span lang="pt">O visor a contar as voltas.</span><span lang="en">The display counting turns.</span></figcaption></figure></article>
+
+<div class="split more"><h3><span lang="pt">Também em eletrónica</span><span lang="en">Also in electronics</span></h3><div><div class="row"><h3><span lang="pt">Balança de camiões à escala 1:16</span><span lang="en">Truck scale at 1:16</span></h3><p lang="pt">Uma versão pequena de um sistema de pesagem da Barbal, para testar sem camiões a sério. Tem sensores, semáforo, câmara e uma barreira com Arduino, que só fecha três segundos depois de o camião passar.</p><p lang="en">A small version of a Barbal weighing system, for testing without real trucks. It has sensors, a traffic light, a camera and an Arduino barrier that only closes three seconds after the truck has gone through.</p></div><div class="row"><h3><span lang="pt">Prótese controlada por músculos</span><span lang="en">Muscle-controlled prosthesis</span></h3><p lang="pt">Lê os sinais dos músculos com elétrodos, filtra-os e reconhece o movimento num Arduino. 2023.</p><p lang="en">Reads muscle signals with electrodes, filters them and recognises the movement on an Arduino. 2023.</p></div><div class="row"><h3><span lang="pt">Linha de fábrica simulada</span><span lang="en">Simulated factory line</span></h3><p lang="pt">Separa, monta e guarda peças. Programada em Sysmac Studio e ligada ao Factory I/O. 2025.</p><p lang="en">Sorts, assembles and stores parts. Programmed in Sysmac Studio and connected to Factory I/O. 2025.</p></div></div></div>
+</div></section>
+
+<section id="trabalho"><div class="w split"><h2><span lang="pt">Trabalho</span><span lang="en">Work</span></h2><div>
+<div class="row"><h3>Barbal</h3><p class="meta"><span lang="pt">Desde fevereiro de 2025</span><span lang="en">Since February 2025</span></p><div lang="pt"><p>Sou responsável pelo departamento de eletrónica. A Barbal faz sistemas para pesar camiões, e eu trato da parte elétrica e do software que os liga.</p><p>O projeto maior foi uma consola onde o motorista pesa o camião sozinho, sem sair da cabine. Fiz os requisitos, os esquemas, a escolha dos componentes e o software. Fiz também uma aplicação que os técnicos usam para testar cada peça no local e descobrir avarias.</p></div><div lang="en"><p>I'm in charge of the electronics department. Barbal makes truck weighing systems, and I look after the electrical side and the software that ties them together.</p><p>My biggest project there has been a console that lets drivers weigh their truck by themselves, without leaving the cab. I did the requirements, the wiring diagrams, the choice of components and the software. I also made an app that technicians use on site to test each part and find faults.</p></div><p class="tech">C#, Flutter, RS232, RS485, Ethernet, Modbus TCP</p></div>
+<div class="row"><h3>Gintáqua</h3><p class="meta"><span lang="pt">2023 a janeiro de 2025</span><span lang="en">2023 to January 2025</span></p><p lang="pt">Fiz o enrolador de serpentinas e reparava avarias em bombas de calor.</p><p lang="en">I built the coil winding machine and repaired faults in heat pumps.</p></div>
+<div class="row"><h3>Eurogree</h3><p class="meta"><span lang="pt">2022 a 2023, em part-time</span><span lang="en">2022 to 2023, part-time</span></p><p lang="pt">Montagem e testes de bombas de calor.</p><p lang="en">Assembling and testing heat pumps.</p></div>
+<div class="row"><h3>Continental</h3><p class="meta"><span lang="pt">Estágio, 2021</span><span lang="en">Internship, 2021</span></p></div>
+</div></div></section>
+
+<section><div class="w split"><h2><span lang="pt">Estudos</span><span lang="en">Studies</span></h2><div>
+<div class="row"><h3><span lang="pt">Mestrado em Engenharia Informática</span><span lang="en">MSc in Informatics Engineering</span></h3><p class="meta">UPCA, 2025<span lang="pt"> a </span><span lang="en"> to </span>2027</p><p lang="pt">A dissertação é sobre usar IA para ajudar a escrever os registos clínicos das consultas de ortopedia.</p><p lang="en">My dissertation is about using AI to help write clinical notes for orthopaedic consultations.</p></div>
+<div class="row"><h3><span lang="pt">Licenciatura em Engenharia Eletrotécnica e de Computadores</span><span lang="en">BSc in Electrical and Computer Engineering</span></h3><p class="meta">2023<span lang="pt"> a </span><span lang="en"> to </span>2025</p></div>
+</div></div></section>
+</main>
+<footer id="contacto"><div class="w"><h2><span lang="pt">Contacto</span><span lang="en">Contact</span></h2>
+<p lang="pt">O mais fácil é mandar-me um email.</p><p lang="en">Email is the easiest way to reach me.</p>
+<p class="links"><a href="mailto:pedroseara3@gmail.com">pedroseara3@gmail.com</a></p>
+<div class="end"><div><span>© 2026 Pedro Seara ·</span> <details><summary><span lang="pt">Privacidade</span><span lang="en">Privacy</span></summary><p lang="pt">Este site não usa cookies nem estatísticas e eu não guardo dados teus. A página está alojada no GitHub e o tipo de letra vem do Google Fonts, por isso o GitHub e a Google recebem o teu endereço IP quando a abres.</p><p lang="en">This site has no cookies or analytics and I keep no data about you. The page is hosted on GitHub and the typeface comes from Google Fonts, so GitHub and Google receive your IP address when you open it.</p></details></div><div class="soc"><a href="https://github.com/pedroseara" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/pedro-seara-0914b5227" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 20.45H3.56V9H7.1zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46z"/></svg></a></div></div></div></footer>
+<a href="#" class="top up" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="sr"><span lang="en">Back to top</span><span lang="pt">Voltar ao topo</span></span></a>
+<script>
+var h=document.documentElement,b=document.getElementById('l');
+b.onclick=function(){var en=h.lang==='pt';h.lang=en?'en':'pt';b.textContent=en?'PT':'EN';b.setAttribute('aria-label',en?'Ler em português':'Read in English')};
+
+var tour=document.getElementById('tour'),im=tour.querySelectorAll('.slides img'),tb=tour.querySelectorAll('.tabs button'),cp=tour.querySelectorAll('.cap'),at=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false;
+function go(n){at=n;im.forEach(function(x,i){x.classList.toggle('on',i===n);x.setAttribute('aria-hidden',i!==n)});cp.forEach(function(x,i){x.classList.toggle('on',i===n)});tb.forEach(function(x,i){x.setAttribute('aria-pressed',i===n)})}
+tb.forEach(function(x,i){x.onclick=function(){auto=false;go(i)}});go(0);
+tour.addEventListener('mouseenter',function(){vis=false});tour.addEventListener('mouseleave',function(){vis=true});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.5}).observe(tour);
+setInterval(function(){if(auto&&vis)go((at+1)%im.length)},4500);
+var up=document.getElementById('up'),seen=function(){up.classList.toggle('on',scrollY>200)};
+addEventListener('scroll',seen,{passive:true});seen();
+document.querySelectorAll('.top').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0});if(a===up)document.querySelector('header .top').focus({preventScroll:true})})});
+if('IntersectionObserver' in window){
+ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ if(!calm){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);t.classList.add('show');t.classList.remove('wait');setTimeout(function(){t.classList.remove('show')},1300)})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('section h2,.p>div,.p>figure,.phones img,.row').forEach(function(t){
+   if(t.getBoundingClientRect().top<innerHeight)return;
+   if(t.parentNode.className==='phones')t.style.setProperty('--d',[].indexOf.call(t.parentNode.children,t)*.12+.15+'s');
+   t.classList.add('wait');io.observe(t)});
+ }
+ var nav=[].slice.call(document.querySelectorAll('header a'));
+ var mark=function(){var end=innerHeight+scrollY>=h.scrollHeight-4,cur='';
+  ['projetos','ia','eletronica','trabalho','contacto'].forEach(function(id){if(document.getElementById(id).getBoundingClientRect().top<innerHeight*.4)cur='#'+id});
+  if(end&&scrollY>0)cur='#contacto';
+  nav.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===cur)})};
+ addEventListener('scroll',mark,{passive:true});mark();
+}
+</script>
+</body></html>

@@ -165,7 +165,8 @@ header a:hover::after,header a.on::after{transform:none}
 <div lang="en"><p>Many companies keep track of their cars in a spreadsheet, until someone forgets an inspection. Driva puts inspections, insurance, road tax, maintenance and fuel in one place, and warns you 30, 7, 3 and 1 day before each deadline.</p>
 <p>It also takes in vehicle positions over GPS, using Teltonika devices.</p></div>
 <p class="tech">C#, ASP.NET Core, SignalR, RabbitMQ, SQL Server</p>
-<p><a href="https://driva.pt">driva.pt</a></p>
+<p><a href="driva.html" id="mais"><span lang="pt">Como funciona e o que fiz</span><span lang="en">How it works and what I did</span></a></p>
+<p style="margin-top:6px"><a href="https://driva.pt">driva.pt</a></p>
 </div><figure class="tour" id="tour"><div class="slides"><img src="img/driva.webp" width="1600" height="1000" alt="Driva: Dashboard" class="on"><img src="img/driva-frota.webp" width="1600" height="1000" alt="Driva: Vehicles"><img src="img/driva-viatura.webp" width="1600" height="1000" alt="Driva: One vehicle"><img src="img/driva-avisos.webp" width="1600" height="1000" alt="Driva: Alerts"></div><div class="tabs"><button type="button" aria-pressed="true"><span lang="pt">Painel</span><span lang="en">Dashboard</span></button><button type="button" aria-pressed="false"><span lang="pt">Veículos</span><span lang="en">Vehicles</span></button><button type="button" aria-pressed="false"><span lang="pt">Ficha</span><span lang="en">One vehicle</span></button><button type="button" aria-pressed="false"><span lang="pt">Avisos</span><span lang="en">Alerts</span></button></div><figcaption><span class="cap on"><span lang="pt">O painel da frota: custos, prazos e o estado de cada carro.</span><span lang="en">The fleet dashboard: costs, deadlines and the state of each vehicle.</span></span><span class="cap"><span lang="pt">A lista de veículos. O sinal ao lado da matrícula diz que há algo por tratar.</span><span lang="en">The vehicle list. The sign next to a plate means something needs attention.</span></span><span class="cap"><span lang="pt">A ficha de um carro, com o que já custou e as emissões.</span><span lang="en">One vehicle, with what it has cost so far and its emissions.</span></span><span class="cap"><span lang="pt">Os avisos de seguros, inspeções e manutenções.</span><span lang="en">Alerts for insurance, inspections and maintenance.</span></span> <span lang="pt">Empresa e dados inventados.</span><span lang="en">Company and data are made up.</span></figcaption></figure></article>
 
 <article class="p"><div>
@@ -230,7 +231,8 @@ header a:hover::after,header a.on::after{transform:none}
 <a href="#" class="top up" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="sr"><span lang="en">Back to top</span><span lang="pt">Voltar ao topo</span></span></a>
 <script>
 var h=document.documentElement,b=document.getElementById('l');
-b.onclick=function(){var en=h.lang==='pt';h.lang=en?'en':'pt';b.textContent=en?'PT':'EN';b.setAttribute('aria-label',en?'Ler em português':'Read in English')};
+b.onclick=function(){var en=h.lang==='pt';h.lang=en?'en':'pt';b.textContent=en?'PT':'EN';b.setAttribute('aria-label',en?'Ler em português':'Read in English');document.getElementById('mais').href='driva.html'+(en?'':'?pt')};
+if(location.search==='?pt')b.onclick();
 
 var tour=document.getElementById('tour'),im=tour.querySelectorAll('.slides img'),tb=tour.querySelectorAll('.tabs button'),cp=tour.querySelectorAll('.cap'),at=0,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=false;
 function go(n){at=n;im.forEach(function(x,i){x.classList.toggle('on',i===n);x.setAttribute('aria-hidden',i!==n)});cp.forEach(function(x,i){x.classList.toggle('on',i===n)});tb.forEach(function(x,i){x.setAttribute('aria-pressed',i===n)})}

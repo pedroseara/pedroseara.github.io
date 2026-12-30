@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Driva, by Pedro Seara</title>
+<meta name="description" content="How Driva works, an app for managing vehicle fleets: the problem, my part, the live map and where it stands.">
+<meta property="og:title" content="Driva, by Pedro Seara">
+<meta property="og:description" content="An app for managing vehicles without missing a deadline.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pedroseara.github.io/driva.html">
+<meta property="og:image" content="https://pedroseara.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pedroseara.github.io/driva.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbf9;--ink:#17191c;--soft:#5b6067;--line:#d9dad6;--link:#17603f;--panel:#eeefeb;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141618;--ink:#ecedea;--soft:#a3a8ad;--line:#33373b;--link:#7fc9a3;--panel:#1e2124;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141618;--ink:#ecedea;--soft:#a3a8ad;--line:#33373b;--link:#7fc9a3;--panel:#1e2124;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+html[lang=pt] [lang=en],html[lang=en] [lang=pt]{display:none}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+header .w{display:flex;align-items:center;gap:28px;height:60px;font-size:16px}
+header b{white-space:nowrap;font-weight:600;margin-right:auto}
+header a{color:var(--ink);text-decoration:none}
+header a:hover{color:var(--link)}
+button{font:inherit;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer}
+button:hover{color:var(--link)}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.025em;margin-bottom:28px;text-wrap:balance}
+h2{font-weight:500;font-size:32px;line-height:1.2;letter-spacing:-.015em}
+h3{font-weight:600;font-size:25px;line-height:1.25;letter-spacing:-.01em}
+p+p{margin-top:14px}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:72px;align-items:center;padding-top:72px;padding-bottom:80px}
+.hero p{font-size:20px;max-width:34em}
+.hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.go a{padding:10px 20px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.4;transition:border-color .2s ease,color .2s ease}
+.go a:hover{border-color:var(--link);color:var(--link)}
+.go a:first-child{background:var(--link);border-color:var(--link);color:var(--bg)}
+.go a:first-child:hover{text-decoration:underline}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;padding-bottom:64px}
+.nums a{max-width:30em;text-wrap:balance;color:var(--soft);text-decoration:none;font-size:17px;line-height:1.5}
+.nums strong{display:block;color:var(--ink);font-weight:500;font-size:28px;line-height:1.3;letter-spacing:-.015em}
+.nums a:hover strong{color:var(--link)}
+section{border-top:1px solid var(--line);padding:72px 0}
+.p{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start;margin-top:72px}
+h2+.p{margin-top:44px}
+.meta{color:var(--soft);font-size:16px;margin:4px 0 18px}
+.p .tech,.row .tech{color:var(--soft);font-size:16px;margin-top:18px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.tour .slides{position:relative;aspect-ratio:8/5;border-radius:8px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.tour .slides img{position:absolute;inset:0;border:0;border-radius:0;opacity:0;transition:opacity .5s ease}
+.tour .slides img.on{opacity:1}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}
+.tabs button{font-size:16px;border-bottom:2px solid transparent;padding:6px 0}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--link)}
+.cap{display:none}.cap.on{display:inline}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--soft);font-size:16px}
+th:last-child,td:last-child{text-align:right}
+tbody tr:first-child td{font-weight:600}
+.more{margin-top:72px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--panel);padding:28px;border-radius:8px}
+.phones img{border-radius:12px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}
+.row{padding:22px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:4px}
+.row h3{font-size:19px}
+.row .meta{margin:0 0 8px}
+.row p:not(.meta){max-width:38em}
+.row p.tech{margin-top:10px}
+footer{border-top:1px solid var(--line);padding:72px 0 32px}
+footer h2{margin-bottom:16px}
+footer .links{margin-top:12px}
+.end{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:72px;color:var(--soft);font-size:16px}
+.end>div:first-child{padding-top:9px}
+.end details{display:inline}
+.end details[open]{display:block}
+.end summary{display:inline;cursor:pointer;list-style:none}
+.end summary::-webkit-details-marker{display:none}
+.end summary:hover{color:var(--link)}
+.end summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.end details p{max-width:34em;margin-top:8px}
+.soc{display:flex;gap:10px;flex:none}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--soft);display:grid;place-items:center}
+.soc a:hover{color:var(--link)}
+.soc svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr 240px;gap:36px;padding-top:48px;padding-bottom:56px}
+.p,.split{grid-template-columns:1fr;gap:26px}
+section{padding:56px 0}}
+@media(max-width:620px){
+body{font-size:17px}.w{padding:0 20px}
+html{scroll-padding-top:104px}header .w{flex-wrap:wrap;gap:0;height:auto;justify-content:space-between;font-size:15px;padding-top:6px}header b{flex:1 0 calc(100% - 70px)}header button{order:1;padding:10px 0 10px 16px}header .w>a{order:2;padding:8px 0 11px}header .w>a::after{bottom:0}
+.hero{grid-template-columns:1fr;gap:32px;padding-top:36px;padding-bottom:48px}.hero p{font-size:18px}
+.hero img{aspect-ratio:1;object-position:50% 25%}.nums{grid-template-columns:1fr;gap:22px;padding-bottom:48px}.nums strong{font-size:25px}
+.phones{padding:14px;gap:8px}.phones img{border-radius:7px}}
+header a[href]{position:relative}
+header a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:var(--link);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+header a:hover::after,header a.on::after{transform:none}
+.soc a{transition:transform .2s ease,color .2s ease}
+.p figure>img{transition:box-shadow .3s ease,transform .3s ease}
+@media(prefers-reduced-motion:no-preference){
+.hero h1,.hero p,.hero .go,.hero img{animation:up .7s cubic-bezier(.2,.7,.2,1) backwards}
+.hero p{animation-delay:.1s}.hero .go{animation-delay:.15s}.hero img{animation-delay:.2s}
+.wait{opacity:0;transform:translateY(24px)}
+.show{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.soc a:hover{transform:translateY(-3px)}
+@media(hover:hover){.p figure>img:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgb(0 0 0/.12)}}
+}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.up{position:fixed;right:24px;bottom:20px;width:48px;height:48px;border-radius:50%;background:var(--link);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.18);z-index:3;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.up.on{opacity:1;visibility:visible;transform:none}
+.up.on:hover{transform:translateY(-3px)}
+.up svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){.up{transition:none;transform:none}}
+@media(max-width:1260px){footer{padding-bottom:88px}}
+@media print{.up{display:none}.wait{opacity:1;transform:none}}
+@media(max-width:350px){header .w{font-size:14px}.go{gap:8px}.go a{padding:9px 13px}}
+
+.intro{padding-top:56px;padding-bottom:64px}
+.back{font-size:16px;text-decoration:none}.back:hover{text-decoration:underline}
+.intro h1{margin:22px 0 20px}
+.intro .lead{font-size:20px;max-width:36em}
+.intro .meta{margin:22px 0 0}
+.wide{margin-top:44px}
+.intro .wide{margin-top:48px}
+.txt p{max-width:36em}
+.txt h3{font-size:19px;margin:34px 0 6px}.txt h3:first-child{margin-top:4px}
+@media(max-width:860px){.split h2{margin-bottom:-6px}}
+@media(max-width:620px){.intro{padding-top:32px;padding-bottom:48px}.intro .lead{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="w"><b><a href="./" data-l>Pedro Seara</a></b>
+<a href="./#projetos" data-l>Software</a>
+<a href="./#ia" data-l><span lang="pt">IA</span><span lang="en">AI</span></a>
+<a href="./#eletronica" data-l><span lang="pt">Eletrónica</span><span lang="en">Electronics</span></a>
+<a href="./#trabalho" data-l><span lang="pt">Trabalho</span><span lang="en">Work</span></a>
+<a href="#contacto"><span lang="pt">Contacto</span><span lang="en">Contact</span></a>
+<button id="l" type="button" aria-label="Ler em português">PT</button></div></header>
+<main>
+<div class="w intro">
+<a class="back" href="./#projetos" data-l><span lang="pt">← Todos os projetos</span><span lang="en">← All projects</span></a>
+<h1>Driva</h1>
+<p class="lead" lang="pt">Uma aplicação para gerir os carros de uma empresa, ou os lá de casa, sem deixar passar prazos.</p>
+<p class="lead" lang="en">An app for managing a company's vehicles, or a family's, without missing a deadline.</p>
+<p class="meta">C#, ASP.NET Core, SignalR, RabbitMQ, SQL Server</p>
+<div class="go"><a href="https://driva.pt"><span lang="pt">Abrir driva.pt</span><span lang="en">Open driva.pt</span></a></div>
+<figure class="wide"><img src="img/driva.webp" width="1600" height="1000" alt="Driva: Dashboard"><figcaption><span lang="pt">O painel da frota, com uma empresa e dados inventados.</span><span lang="en">The fleet dashboard, with a made-up company and data.</span></figcaption></figure>
+</div>
+<section><div class="w split"><h2><span lang="pt">O problema</span><span lang="en">The problem</span></h2><div class="txt"><div><p lang="pt">Muitas empresas gerem os carros numa folha de Excel. A inspeção, o seguro e o IUC vencem em datas diferentes, e um dia alguém se esquece de abrir a folha.</p><p lang="pt">A Driva junta tudo num sítio e avisa 30, 7, 3 e 1 dia antes de cada prazo, na aplicação e por email.</p><p lang="en">Many companies keep track of their cars in a spreadsheet. The inspection, the insurance and the road tax are due on different dates, and one day someone forgets to open the file.</p><p lang="en">Driva keeps everything in one place and warns you 30, 7, 3 and 1 day before each deadline, in the app and by email.</p></div></div></div><div class="w"><figure class="wide"><img src="img/driva-avisos.webp" width="1600" height="1000" loading="lazy" alt="Driva: Alerts"><figcaption><span lang="pt">Os avisos de seguros, inspeções e manutenções.</span><span lang="en">Alerts for insurance, inspections and maintenance.</span></figcaption></figure></div></section>
+<section><div class="w split"><h2><span lang="pt">A minha parte</span><span lang="en">My part</span></h2><div class="txt"><div><p lang="pt">A Driva é feita em equipa. Eu fiz o cálculo do IUC e boa parte dos ecrãs.</p><p lang="pt">O IUC, o imposto anual dos carros em Portugal, parece simples até se fazer as contas. O valor depende da cilindrada, das emissões de CO2 e do ano da matrícula. O prazo é o último dia do mês da matrícula e, num carro importado, conta a data da matrícula portuguesa.</p><p lang="en">Driva is built by a team. I did the road tax calculation and a good part of the screens.</p><p lang="en">IUC, Portugal's yearly road tax, looks simple until you work it out. The amount depends on engine size, CO2 emissions and the year of registration. It is due on the last day of the registration month, and for an imported car the Portuguese registration date is the one that counts.</p></div></div></div><div class="w"><figure class="wide"><img src="img/driva-viatura.webp" width="1600" height="1000" loading="lazy" alt="Driva: One vehicle"><figcaption><span lang="pt">A ficha de um carro, com o que já custou e as emissões.</span><span lang="en">One vehicle, with what it has cost so far and its emissions.</span></figcaption></figure></div></section>
+<section><div class="w split"><h2><span lang="pt">Como funciona</span><span lang="en">How it works</span></h2><div class="txt"><h3><span lang="pt">Mapa ao vivo</span><span lang="en">Live map</span></h3><p lang="pt">Um localizador Teltonika no carro envia a posição para um serviço que só trata do GPS. O SignalR passa cada posição nova ao mapa, por isso os carros mexem-se sem ser preciso recarregar a página.</p><p lang="en">A Teltonika tracker in the car sends its position to a service that only handles GPS. SignalR passes each new position to the map, so the cars move without reloading the page.</p><h3><span lang="pt">Emails em fila</span><span lang="en">Queued emails</span></h3><p lang="pt">Os emails entram numa fila do RabbitMQ. Se o servidor de correio falhar, o envio repete-se mais tarde, e quem está a usar a aplicação não fica à espera.</p><p lang="en">Emails go into a RabbitMQ queue. If the mail server fails, sending is tried again later, and the person using the app isn't kept waiting.</p><h3><span lang="pt">Regras na base de dados</span><span lang="en">Rules in the database</span></h3><p lang="pt">O código não faz consultas soltas ao SQL Server. Chama procedimentos guardados na base, que validam os dados e as permissões antes de gravar.</p><p lang="en">The code doesn't send loose queries to SQL Server. It calls stored procedures, which check the data and the permissions before saving.</p></div></div></section>
+<section><div class="w split"><h2><span lang="pt">Em que ponto está</span><span lang="en">Where it stands</span></h2><div class="txt"><div><p lang="pt">Está pronta e disponível em <a href="https://driva.pt">driva.pt</a>.</p><p lang="en">It is finished and available at <a href="https://driva.pt">driva.pt</a>.</p></div></div></div></section>
+</main>
+<footer id="contacto"><div class="w"><h2><span lang="pt">Contacto</span><span lang="en">Contact</span></h2>
+<p lang="pt">O mais fácil é mandar-me um email.</p><p lang="en">Email is the easiest way to reach me.</p>
+<p class="links"><a href="mailto:pedroseara3@gmail.com">pedroseara3@gmail.com</a></p>
+<div class="end"><div><span>© 2026 Pedro Seara ·</span> <details><summary><span lang="pt">Privacidade</span><span lang="en">Privacy</span></summary><p lang="pt">Este site não usa cookies nem estatísticas e eu não guardo dados teus. A página está alojada no GitHub e o tipo de letra vem do Google Fonts, por isso o GitHub e a Google recebem o teu endereço IP quando a abres.</p><p lang="en">This site has no cookies or analytics and I keep no data about you. The page is hosted on GitHub and the typeface comes from Google Fonts, so GitHub and Google receive your IP address when you open it.</p></details></div><div class="soc"><a href="https://github.com/pedroseara" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/pedro-seara-0914b5227" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 20.45H3.56V9H7.1zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46z"/></svg></a></div></div></div></footer>
+<a href="#" class="top up" id="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span class="sr"><span lang="en">Back to top</span><span lang="pt">Voltar ao topo</span></span></a>
+<script>
+var h=document.documentElement,b=document.getElementById('l');
+function lang(pt){h.lang=pt?'pt':'en';b.textContent=pt?'EN':'PT';b.setAttribute('aria-label',pt?'Read in English':'Ler em português');
+ document.title=pt?'Driva, por Pedro Seara':'Driva, by Pedro Seara';
+ document.querySelectorAll('a[data-l]').forEach(function(a){var p=a.getAttribute('href').split('#');a.setAttribute('href',p[0].split('?')[0]+(pt?'?pt':'')+(p[1]?'#'+p[1]:''))})}
+b.onclick=function(){lang(h.lang!=='pt')};if(location.search==='?pt')lang(true);
+var up=document.getElementById('up'),seen=function(){up.classList.toggle('on',scrollY>200)};
+addEventListener('scroll',seen,{passive:true});seen();
+up.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0})});
+</script>
+</body></html>
